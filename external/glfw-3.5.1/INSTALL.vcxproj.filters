@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\HoodieBashoo\Desktop\Projects\cplusplus\graphics-course\CMakeFiles\06d5be7c4ed488925e0d3b299dda30ac\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F32AB7B5-D164-3C58-9E90-2E8E00D64A97}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
