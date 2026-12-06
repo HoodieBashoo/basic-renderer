@@ -9,7 +9,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/")
 
 project(GraphicsCourse)
 add_executable(graphics-course "src/main.cpp")
-target_include_directories(graphics-course PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include/")
+target_include_directories(graphics-course PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include/" "${CMAKE_CURRENT_SOURCE_DIR}/external/glew-2.3.1/include/")
 
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/external/glfw-3.5.1")
-target_link_libraries(graphics-course PRIVATE glfw "${CMAKE_CURRENT_SOURCE_DIR}/external/glew32.lib")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/external/glfw-3.5.1/")
+target_link_libraries(graphics-course PRIVATE glfw "${CMAKE_CURRENT_SOURCE_DIR}/external/glew-2.3.1/glew32.lib")
