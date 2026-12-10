@@ -9,8 +9,20 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/")
 
 project(GraphicsCourse)
 add_executable(graphics-course "src/main.cpp")
-target_include_directories(graphics-course PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include/" "${CMAKE_CURRENT_SOURCE_DIR}/external/glew-2.3.1/include/")
+target_include_directories(
+	graphics-course PUBLIC 
+	"${CMAKE_CURRENT_SOURCE_DIR}/include/" 
+	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLEW/include/" 
+	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLM/" 
+)
 
 find_package(OpenGL REQUIRED)
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/external/glfw-3.5.1/")
-target_link_libraries(graphics-course PRIVATE OpenGL::GL glfw "${CMAKE_CURRENT_SOURCE_DIR}/external/glew-2.3.1/glew32s.lib")
+add_subdirectory(
+	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLFW/" 
+)
+target_link_libraries(
+	graphics-course PRIVATE 
+	OpenGL::GL 
+	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLEW/glew32s.lib" 
+	glfw 
+)
