@@ -11,20 +11,25 @@ const char* vertexShaderCode = "											  \n\
 #version 330                                                                  \n\
                                                                               \n\
 layout (location = 0) in vec3 pos;											  \n\
+layout (location = 1) in vec3 colour;\n\
+\n\
+out vec3 vertexColour;\n\
                                                                               \n\
 void main()                                                                   \n\
 {                                                                             \n\
     gl_Position = vec4(0.4 * pos.x, 0.4 * pos.y, pos.z, 1.0);				  \n\
+	vertexColour = colour;\n\
 }";
 
 const char* fragmentShaderCode = "										  \n\
 #version 330                                                                  \n\
-                                                                              \n\
+\n\
+in vec3 vertexColour;                                                                              \n\
 out vec4 colour;                                                              \n\
                                                                               \n\
 void main()                                                                   \n\
 {                                                                             \n\
-    colour = vec4(1.0, 0.0, 0.0, 1.0);                                        \n\
+    colour = vec4(vertexColour, 1.0f);                                        \n\
 }";
 
 int main()
@@ -102,9 +107,9 @@ static void CreateTriangle()
 {
 	// define triangle vertices
 	GLfloat vertices[] = {
-		0.0f, 1.0f, 0.0f,
-		1.0f, -1.0f, 0.0f,
-		-1.0f, -1.0f, 0.0f
+		0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+		1.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
+		-1.0f, -1.0f, 0.0f, 0.0f, 0.0f, 1.0f
 	};
 
 	// Create vertex array object and bind it
@@ -121,9 +126,11 @@ static void CreateTriangle()
 
 	// Specify how to interpret the data in the buffer object into a shader attribute (in this case attribute 0)
 	// This says it will load 3 floats at a time (one vertex) into the attribute
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), 0);
+	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
+	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
 	// enable the attribute (attribute 0)
 	glEnableVertexAttribArray(0);
+	glEnableVertexAttribArray(1);
 
 	// disconnect the vbo
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
