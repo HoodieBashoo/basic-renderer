@@ -2,6 +2,7 @@
 #define main_h
 
 #include <iostream>
+#include <cmath>
 
 #define GLEW_STATIC
 #include <GL/glew.h>

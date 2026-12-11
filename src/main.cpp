@@ -10,6 +10,8 @@ GLuint vaoID, vboID;
 const char* vertexShaderCode = "											  \n\
 #version 330                                                                  \n\
                                                                               \n\
+\n\
+uniform mat4 model;\n\
 layout (location = 0) in vec3 pos;											  \n\
 layout (location = 1) in vec3 colour;\n\
 \n\
@@ -17,7 +19,7 @@ out vec3 vertexColour;\n\
                                                                               \n\
 void main()                                                                   \n\
 {                                                                             \n\
-    gl_Position = vec4(0.4 * pos.x, 0.4 * pos.y, pos.z, 1.0);				  \n\
+    gl_Position = model * vec4(pos, 1.0);				  \n\
 	vertexColour = colour;\n\
 }";
 
@@ -88,16 +90,34 @@ int main()
 	glUseProgram(shaderProgramID);
 	glBindVertexArray(vaoID);
 
+	float current = 0.0f;
+	float currentRotation = 0.0f;
+	float max = 0.5f;
+	float increment = 0.0005f;
+	int modelUniformID = glGetUniformLocation(shaderProgramID, "model");
+
 	while (!glfwWindowShouldClose(mainWindow))
 	{
 		glfwPollEvents();
 
 		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
+		
+		float currentPosition = std::sin(current) * max;
+		float currentScale = ((std::sin(current + 1) / 2) + 1) * max;
+
+		glm::mat4 model(1.0f);
+		model = glm::translate(model, glm::vec3(currentPosition, 0.0f, 0.0f));
+		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
+		model = glm::scale(model, glm::vec3(currentScale, currentScale, 1.0f));
+		glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
 
 		glDrawArrays(GL_TRIANGLES, 0, 3);
 
 		glfwSwapBuffers(mainWindow);
+
+		current += increment;
+		currentRotation += increment * 50;
 	}
 
 	return 0;
