@@ -5,7 +5,7 @@ enum class Result { SUCCESS, FAILURE };
 const GLint c_width = 800;
 const GLint c_height = 600;
 
-GLuint vaoID, vboID;
+GLuint vaoID, vboID, eboID;
 
 const char* vertexShaderCode = "											  \n\
 #version 330                                                                  \n\
@@ -75,6 +75,8 @@ int main()
 
 	// Visuals
 	glViewport(0, 0, bufferWidth, bufferHeight);
+	glEnable(GL_DEPTH_TEST);
+	//glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 	CreateTriangle();
 
@@ -100,8 +102,8 @@ int main()
 	{
 		glfwPollEvents();
 
-		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-		glClear(GL_COLOR_BUFFER_BIT);
+		glClearColor(52.0f / 255.0f, 69.0f / 255.0f, 76.0f / 255.0f, 1.0f);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 		
 		float currentPosition = std::sin(current) * max;
 		float currentScale = ((std::sin(current + 1) / 2) + 1) * max;
@@ -109,10 +111,12 @@ int main()
 		glm::mat4 model(1.0f);
 		model = glm::translate(model, glm::vec3(currentPosition, 0.0f, 0.0f));
 		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
-		model = glm::scale(model, glm::vec3(currentScale, currentScale, 1.0f));
+		model = glm::rotate(model, skl::DegToRad(currentRotation * 2), glm::vec3(1.0f, 1.0f, 0.0f));
+		//model = glm::scale(model, glm::vec3(currentScale, currentScale, 1.0f));
+		model = glm::scale(model, glm::vec3(0.5f, 0.5f, 0.5f));
 		glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
 
-		glDrawArrays(GL_TRIANGLES, 0, 3);
+		glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_INT, 0);
 
 		glfwSwapBuffers(mainWindow);
 
@@ -120,6 +124,8 @@ int main()
 		currentRotation += increment * 50;
 	}
 
+	glfwDestroyWindow(mainWindow);
+	glfwTerminate();
 	return 0;
 }
 
@@ -128,15 +134,27 @@ static void CreateTriangle()
 	// define triangle vertices
 	GLfloat vertices[] = {
 		0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-		1.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
-		-1.0f, -1.0f, 0.0f, 0.0f, 0.0f, 1.0f
+		1.0f, -1.0f, 0.5f, 0.0f, 1.0f, 0.0f,
+		-1.0f, -1.0f, 0.5f, 0.0f, 0.0f, 1.0f,
+		0.0f, -1.0f, -1.0f, 0.0f, 0.0f, 0.0f
 	};
+	GLuint indices[] = {
+		0, 1, 2,
+		0, 1, 3,
+		0, 2, 3,
+		1, 2, 3
+	};
+
 
 	// Create vertex array object and bind it
 	// This is essentially a configuration object for any subsequent buffer objects. Rather than 
 	//	configuring each buffer object individually, it applies any config to all buffer objects bound while this VAO is bound.
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);
+
+	glGenBuffers(1, &eboID);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, eboID);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
 	// Create buffer object and bind it to the buffer
 	glGenBuffers(1, &vboID);
@@ -152,10 +170,11 @@ static void CreateTriangle()
 	glEnableVertexAttribArray(0);
 	glEnableVertexAttribArray(1);
 
-	// disconnect the vbo
+	/*// disconnect the vbo
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	// disconnect the vao
 	glBindVertexArray(0);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0); */
 }
 
 static Result CreateShader(GLuint& shaderID, int shaderType, const char* shaderCode)
