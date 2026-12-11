@@ -1,4 +1,5 @@
-#pragma once
+#ifndef main_h
+#define main_h
 
 #include <iostream>
 
@@ -17,3 +18,5 @@ int main();
 void CreateTriangle();
 Result CreateShader(GLuint& shaderID, int shaderType, const char* shaderCode);
 Result CompileShaders(GLuint& shaderProgramID);
+
+#endif
