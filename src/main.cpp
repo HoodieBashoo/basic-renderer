@@ -12,6 +12,8 @@ const char* vertexShaderCode = "											  \n\
                                                                               \n\
 \n\
 uniform mat4 model;\n\
+uniform mat4 projection;\n\
+\n\
 layout (location = 0) in vec3 pos;											  \n\
 layout (location = 1) in vec3 colour;\n\
 \n\
@@ -19,7 +21,7 @@ out vec3 vertexColour;\n\
                                                                               \n\
 void main()                                                                   \n\
 {                                                                             \n\
-    gl_Position = model * vec4(pos, 1.0);				  \n\
+    gl_Position = projection * model * vec4(pos, 1.0);				  \n\
 	vertexColour = colour;\n\
 }";
 
@@ -92,11 +94,13 @@ int main()
 	glUseProgram(shaderProgramID);
 	glBindVertexArray(vaoID);
 
+	GLuint modelUniformID = glGetUniformLocation(shaderProgramID, "model");
+	GLuint projectionUniformID = glGetUniformLocation(shaderProgramID, "projection");
+
 	float current = 0.0f;
 	float currentRotation = 0.0f;
 	float max = 0.5f;
 	float increment = 0.0005f;
-	int modelUniformID = glGetUniformLocation(shaderProgramID, "model");
 
 	while (!glfwWindowShouldClose(mainWindow))
 	{
@@ -109,12 +113,16 @@ int main()
 		float currentScale = ((std::sin(current + 1) / 2) + 1) * max;
 
 		glm::mat4 model(1.0f);
-		model = glm::translate(model, glm::vec3(currentPosition, 0.0f, 0.0f));
-		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
-		model = glm::rotate(model, skl::DegToRad(currentRotation * 2), glm::vec3(1.0f, 1.0f, 0.0f));
+		model = glm::translate(model, glm::vec3(0.0f, 0.0f, -5.0f));
+		//model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
+		//model = glm::rotate(model, skl::DegToRad(currentRotation * 2), glm::vec3(1.0f, 1.0f, 0.0f));
+		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 1.0f, 0.0f));
 		//model = glm::scale(model, glm::vec3(currentScale, currentScale, 1.0f));
-		model = glm::scale(model, glm::vec3(0.5f, 0.5f, 0.5f));
+		//model = glm::scale(model, glm::vec3(2.0f));
 		glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
+
+		glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(bufferWidth) / static_cast<GLfloat>(bufferHeight), 0.1f, 100.0f);
+		glUniformMatrix4fv(projectionUniformID, 1, GL_FALSE, glm::value_ptr(projection));
 
 		glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_INT, 0);
 
@@ -129,7 +137,7 @@ int main()
 	return 0;
 }
 
-static void CreateTriangle()
+void CreateTriangle()
 {
 	// define triangle vertices
 	GLfloat vertices[] = {
@@ -164,8 +172,8 @@ static void CreateTriangle()
 
 	// Specify how to interpret the data in the buffer object into a shader attribute (in this case attribute 0)
 	// This says it will load 3 floats at a time (one vertex) into the attribute
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
+	glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
+	glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
 	// enable the attribute (attribute 0)
 	glEnableVertexAttribArray(0);
 	glEnableVertexAttribArray(1);
@@ -177,12 +185,12 @@ static void CreateTriangle()
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0); */
 }
 
-static Result CreateShader(GLuint& shaderID, int shaderType, const char* shaderCode)
+Result CreateShader(GLuint& shaderID, int shaderType, const char* shaderCode)
 {
 	shaderID = glCreateShader(shaderType);
 	glShaderSource(shaderID, 1, &shaderCode, NULL);
 	glCompileShader(shaderID);
-
+	
 	int compileSucceeded;
 	char infoLog[512];
 	glGetShaderiv(shaderID, GL_COMPILE_STATUS, &compileSucceeded);
