@@ -6,6 +6,8 @@ Shader::Shader(const std::string& vertexShaderPath, const std::string& fragmentS
 {
 	std::string vertexShaderCode = FileToString(vertexShaderPath);
 	std::string fragmentShaderCode = FileToString(fragmentShaderPath);
+	if (m_failureFlag) { return; }
+
 	CreateProgram(vertexShaderCode, fragmentShaderCode);
 }
 
