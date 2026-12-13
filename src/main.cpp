@@ -64,33 +64,26 @@ int main()
 		return 1;
 	}
 	shader.UseShader();
+
 	glBindVertexArray(vaoID);
 
-	GLuint modelUniformID = glGetUniformLocation(shader.GetProgramID(), "model");
-	GLuint projectionUniformID = glGetUniformLocation(shader.GetProgramID(), "projection");
-
-	float current = 0.0f;
 	float currentRotation = 0.0f;
-	float max = 0.5f;
 	float increment = 0.0005f;
 
+	GLint modelUniformID = shader.GetUniformID("model");
+	GLint projectionUniformID = shader.GetUniformID("projection");
 	while (!glfwWindowShouldClose(mainWindow))
 	{
 		glfwPollEvents();
 
 		glClearColor(52.0f / 255.0f, 69.0f / 255.0f, 76.0f / 255.0f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-		
-		float currentPosition = std::sin(current) * max;
-		float currentScale = ((std::sin(current + 1) / 2) + 1) * max;
 
 		glm::mat4 model(1.0f);
 		model = glm::translate(model, glm::vec3(0.0f, 0.0f, -5.0f));
 		//model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
 		//model = glm::rotate(model, skl::DegToRad(currentRotation * 2), glm::vec3(1.0f, 1.0f, 0.0f));
 		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 1.0f, 0.0f));
-		//model = glm::scale(model, glm::vec3(currentScale, currentScale, 1.0f));
-		//model = glm::scale(model, glm::vec3(2.0f));
 		glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
 
 		glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(bufferWidth) / static_cast<GLfloat>(bufferHeight), 0.1f, 100.0f);
@@ -100,7 +93,6 @@ int main()
 
 		glfwSwapBuffers(mainWindow);
 
-		current += increment;
 		currentRotation += increment * 50;
 	}
 

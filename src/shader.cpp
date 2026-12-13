@@ -25,9 +25,9 @@ bool Shader::IsValid() const
 	return !m_failureFlag;
 }
 
-GLuint Shader::GetProgramID() const
+GLint Shader::GetUniformID(const std::string& uniformName)
 {
-	return m_programID;
+	return glGetUniformLocation(m_programID, uniformName.c_str());
 }
 
 void Shader::CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode)

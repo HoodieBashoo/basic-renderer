@@ -19,7 +19,7 @@ public:
 	virtual ~Shader();
 	void UseShader() const;
 	bool IsValid() const;
-	GLuint GetProgramID() const;
+	GLint GetUniformID(const std::string& name);
 private:
 	void CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode);
 	void DeleteProgram();
