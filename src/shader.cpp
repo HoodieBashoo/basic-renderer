@@ -16,7 +16,6 @@ Shader::~Shader()
 
 void Shader::UseShader() const
 {
-	if (m_programID == 0) { return; }
 	glUseProgram(m_programID);
 }
 
