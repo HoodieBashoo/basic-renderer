@@ -12,6 +12,10 @@ class Shader
 {
 public:
 	explicit Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath);
+	Shader(const Shader& other) = delete;
+	Shader(Shader&& other) = delete;
+	Shader& operator=(const Shader& other) = delete;
+	Shader& operator=(Shader&& other) = delete;
 	virtual ~Shader();
 	void UseShader() const;
 	bool IsValid() const;

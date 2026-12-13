@@ -67,8 +67,8 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 	}
 
 	if (m_failureFlag) 
-	{ 
-		glDeleteProgram(m_programID); 
+	{
+		glDeleteProgram(m_programID);
 		m_programID = 0;
 	}
 }
