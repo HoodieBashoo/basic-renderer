@@ -48,8 +48,8 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 	glDeleteShader(vertexShaderID);
 	glDeleteShader(fragmentShaderID);
 
-	int programSucceeded;
-	char infoLog[512];
+	GLint programSucceeded;
+	GLchar infoLog[512];
 	glGetProgramiv(m_programID, GL_LINK_STATUS, &programSucceeded);
 	if (!programSucceeded)
 	{
@@ -73,22 +73,21 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 	}
 }
 
-int Shader::CreateShader(int shaderType, const std::string& shaderCode)
+GLuint Shader::CreateShader(int glShaderType, const std::string& shaderCode)
 {
-	int shaderID;
-	shaderID = glCreateShader(shaderType);
+	GLuint shaderID = glCreateShader(glShaderType);
 
 	const char* shaderCodeC = shaderCode.c_str();
 	glShaderSource(shaderID, 1, &shaderCodeC, NULL);
 	glCompileShader(shaderID);
 
-	int compileSucceeded;
-	char infoLog[512];
+	GLint compileSucceeded;
+	GLchar infoLog[512];
 	glGetShaderiv(shaderID, GL_COMPILE_STATUS, &compileSucceeded);
 	if (!compileSucceeded)
 	{
 		glGetShaderInfoLog(shaderID, 512, NULL, infoLog);
-		std::cout << "Failed to compile shader of type " << shaderType << "\n" << infoLog << std::endl;
+		std::cout << "Failed to compile shader of type " << glShaderType << "\n" << infoLog << std::endl;
 		m_failureFlag = true;
 	}
 

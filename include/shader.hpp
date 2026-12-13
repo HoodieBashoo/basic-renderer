@@ -17,12 +17,13 @@ public:
 	Shader& operator=(const Shader& other) = delete;
 	Shader& operator=(Shader&& other) = delete;
 	virtual ~Shader();
+public:
 	void UseShader() const;
 	bool IsValid() const;
 	GLint GetUniformID(const std::string& name);
 private:
 	void CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode);
-	int CreateShader(int shaderType, const std::string& shaderCode);
+	GLuint CreateShader(int glShaderType, const std::string& shaderCode);
 	std::string FileToString(const std::string& filePath);
 private:
 	GLuint m_programID;
