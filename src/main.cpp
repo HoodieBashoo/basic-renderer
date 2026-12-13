@@ -1,40 +1,12 @@
 #include "main.hpp"
 
-enum class Result { SUCCESS, FAILURE };
-
 const GLint c_width = 800;
 const GLint c_height = 600;
 
 GLuint vaoID, vboID, eboID;
 
-const char* vertexShaderCode = "											  \n\
-#version 330                                                                  \n\
-                                                                              \n\
-\n\
-uniform mat4 model;\n\
-uniform mat4 projection;\n\
-\n\
-layout (location = 0) in vec3 pos;											  \n\
-layout (location = 1) in vec3 colour;\n\
-\n\
-out vec3 vertexColour;\n\
-                                                                              \n\
-void main()                                                                   \n\
-{                                                                             \n\
-    gl_Position = projection * model * vec4(pos, 1.0);				  \n\
-	vertexColour = colour;\n\
-}";
-
-const char* fragmentShaderCode = "										  \n\
-#version 330                                                                  \n\
-\n\
-in vec3 vertexColour;                                                                              \n\
-out vec4 colour;                                                              \n\
-                                                                              \n\
-void main()                                                                   \n\
-{                                                                             \n\
-    colour = vec4(vertexColour, 1.0f);                                        \n\
-}";
+const char* vertexShaderPath = RELATIVE"shaders/primary.vert";
+const char* fragmentShaderPath = RELATIVE"shaders/primary.frag";
 
 int main()
 {
@@ -82,20 +54,20 @@ int main()
 
 	CreateTriangle();
 
-	GLuint shaderProgramID;
-	Result compileResult = CompileShaders(shaderProgramID);
-	if (compileResult == Result::FAILURE) 
+
+	Shader shader(vertexShaderPath, fragmentShaderPath);
+	if (!shader.IsValid()) 
 	{
 		std::cout << "Shader compilation failed";
 		glfwDestroyWindow(mainWindow);
 		glfwTerminate();
 		return 1;
 	}
-	glUseProgram(shaderProgramID);
+	shader.UseShader();
 	glBindVertexArray(vaoID);
 
-	GLuint modelUniformID = glGetUniformLocation(shaderProgramID, "model");
-	GLuint projectionUniformID = glGetUniformLocation(shaderProgramID, "projection");
+	GLuint modelUniformID = glGetUniformLocation(shader.GetProgramID(), "model");
+	GLuint projectionUniformID = glGetUniformLocation(shader.GetProgramID(), "projection");
 
 	float current = 0.0f;
 	float currentRotation = 0.0f;
@@ -183,62 +155,4 @@ void CreateTriangle()
 	// disconnect the vao
 	glBindVertexArray(0);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0); */
-}
-
-Result CreateShader(GLuint& shaderID, int shaderType, const char* shaderCode)
-{
-	shaderID = glCreateShader(shaderType);
-	glShaderSource(shaderID, 1, &shaderCode, NULL);
-	glCompileShader(shaderID);
-	
-	int compileSucceeded;
-	char infoLog[512];
-	glGetShaderiv(shaderID, GL_COMPILE_STATUS, &compileSucceeded);
-	if (!compileSucceeded)
-	{
-		glGetShaderInfoLog(shaderID, 512, NULL, infoLog);
-		std::cout << "Failed to compile shader of type " << shaderType << "\n" << infoLog << std::endl;
-		return Result::FAILURE;
-	}
-
-	return Result::SUCCESS;
-}
-
-static Result CompileShaders(GLuint& shaderProgramID)
-{
-	GLuint vertexShaderID, fragmentShaderID;
-
-	Result creationResult;
-	creationResult = CreateShader(vertexShaderID, GL_VERTEX_SHADER, vertexShaderCode);
-	if (creationResult == Result::FAILURE) { return Result::FAILURE; }
-	creationResult = CreateShader(fragmentShaderID, GL_FRAGMENT_SHADER, fragmentShaderCode);
-	if (creationResult == Result::FAILURE) { return Result::FAILURE; }
-
-	shaderProgramID = glCreateProgram();
-	glAttachShader(shaderProgramID, vertexShaderID);
-	glAttachShader(shaderProgramID, fragmentShaderID);
-	glLinkProgram(shaderProgramID);
-	glDeleteShader(vertexShaderID);
-	glDeleteShader(fragmentShaderID);
-
-	int programSucceeded;
-	char infoLog[512];
-	glGetProgramiv(shaderProgramID, GL_LINK_STATUS, &programSucceeded);
-	if (!programSucceeded)
-	{
-		glGetProgramInfoLog(shaderProgramID, 512, NULL, infoLog);
-		std::cout << "Failed to link shader program\n" << infoLog << std::endl;
-		return Result::FAILURE;
-	}
-	glValidateProgram(shaderProgramID);
-	glGetProgramiv(shaderProgramID, GL_VALIDATE_STATUS, &programSucceeded);
-	if (!programSucceeded)
-	{
-		glGetProgramInfoLog(shaderProgramID, 512, NULL, infoLog);
-		std::cout << "Failed to validate shader program\n" << infoLog << std::endl;
-		return Result::FAILURE;
-	}
-
-	glUseProgram(shaderProgramID);
-	return Result::SUCCESS;
 }

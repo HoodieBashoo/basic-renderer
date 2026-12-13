@@ -12,12 +12,13 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include "math.hpp"
+#include "shader.hpp"
+
+#define RELATIVE "../../../"
 
 enum class Result;
 
 int main();
 void CreateTriangle();
-Result CreateShader(GLuint& shaderID, int shaderType, const char* shaderCode);
-Result CompileShaders(GLuint& shaderProgramID);
 
 #endif
