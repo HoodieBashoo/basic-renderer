@@ -101,9 +101,16 @@ int Shader::CreateShader(int shaderType, const std::string& shaderCode)
 	return shaderID;
 }
 
-std::string Shader::FileToString(const std::string& filePath) const
+std::string Shader::FileToString(const std::string& filePath)
 {
 	std::ifstream ifs(filePath);
+	if (!ifs) 
+	{
+		std::cout << "Failed to find shader file at path: " << filePath << std::endl;
+		m_failureFlag = true;
+		return "";
+	}
+
 	std::string content((std::istreambuf_iterator<char>(ifs)), (std::istreambuf_iterator<char>()));
 	return content;
 }

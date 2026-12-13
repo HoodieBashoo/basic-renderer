@@ -20,7 +20,7 @@ private:
 	void CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode);
 	void DeleteProgram();
 	int CreateShader(int shaderType, const std::string& shaderCode);
-	std::string FileToString(const std::string& filePath) const;
+	std::string FileToString(const std::string& filePath);
 private:
 	GLuint m_programID;
 	bool m_failureFlag;
