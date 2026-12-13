@@ -16,8 +16,6 @@
 
 #define RELATIVE "../../../"
 
-enum class Result;
-
 int main();
 void CreateTriangle();
 
