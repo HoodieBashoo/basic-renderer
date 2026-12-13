@@ -8,7 +8,7 @@ layout (location = 1) in vec3 colour;
 
 out vec3 vertexColour;
 
-void main
+void main()
 {
     gl_Position = projection * model * vec4(pos, 1.0);
 	vertexColour = colour;
