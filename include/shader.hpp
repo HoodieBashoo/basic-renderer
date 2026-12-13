@@ -22,7 +22,6 @@ public:
 	GLint GetUniformID(const std::string& name);
 private:
 	void CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode);
-	void DeleteProgram();
 	int CreateShader(int shaderType, const std::string& shaderCode);
 	std::string FileToString(const std::string& filePath);
 private:

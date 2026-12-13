@@ -11,7 +11,8 @@ Shader::Shader(const std::string& vertexShaderPath, const std::string& fragmentS
 
 Shader::~Shader()
 {
-	DeleteProgram();
+	if (m_programID == 0) { return; }
+	glDeleteProgram(m_programID);
 }
 
 void Shader::UseShader() const
@@ -65,17 +66,11 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 		m_failureFlag = true;
 	}
 
-	if (m_failureFlag) 
+	if (m_failureFlag)
 	{
 		glDeleteProgram(m_programID);
 		m_programID = 0;
 	}
-}
-
-void Shader::DeleteProgram()
-{
-	if (m_programID == 0) { return; }
-	glDeleteProgram(m_programID);
 }
 
 int Shader::CreateShader(int shaderType, const std::string& shaderCode)
