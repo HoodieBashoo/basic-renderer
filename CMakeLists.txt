@@ -8,7 +8,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/")
 
 
 project(GraphicsCourse)
-add_executable(graphics-course "src/main.cpp" "src/math.cpp")
+add_executable(graphics-course "src/main.cpp" "src/math.cpp" "src/shader.cpp")
 target_include_directories(
 	graphics-course PUBLIC 
 	"${CMAKE_CURRENT_SOURCE_DIR}/include/" 
