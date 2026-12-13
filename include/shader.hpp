@@ -22,9 +22,8 @@ private:
 	int CreateShader(int shaderType, const std::string& shaderCode);
 	std::string FileToString(const std::string& filePath) const;
 private:
-	GLuint programID;
-	GLuint vertexShaderID, fragmentShaderID;
-	bool failureFlag;
+	GLuint m_programID;
+	bool m_failureFlag;
 };
 
 #endif

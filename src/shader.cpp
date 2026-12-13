@@ -1,9 +1,8 @@
 #include "shader.hpp"
 
 Shader::Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath) :
-	programID(0),
-	vertexShaderID(0), fragmentShaderID(0),
-	failureFlag(false)
+	m_programID(0),
+	m_failureFlag(false)
 {
 	std::string vertexShaderCode = FileToString(vertexShaderPath);
 	std::string fragmentShaderCode = FileToString(fragmentShaderPath);
@@ -17,63 +16,67 @@ Shader::~Shader()
 
 void Shader::UseShader() const
 {
-	if (programID == 0) { return; }
-	glUseProgram(programID);
+	if (m_programID == 0) { return; }
+	glUseProgram(m_programID);
 }
 
 bool Shader::IsValid() const
 {
-	return !failureFlag;
+	return !m_failureFlag;
 }
 
 GLuint Shader::GetProgramID() const
 {
-	return programID;
+	return m_programID;
 }
 
 void Shader::CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode)
 {
-	vertexShaderID = CreateShader(GL_VERTEX_SHADER, vertexShaderCode);
-	fragmentShaderID = CreateShader(GL_FRAGMENT_SHADER, fragmentShaderCode);
-	if (failureFlag)
+	GLuint vertexShaderID = CreateShader(GL_VERTEX_SHADER, vertexShaderCode);
+	GLuint fragmentShaderID = CreateShader(GL_FRAGMENT_SHADER, fragmentShaderCode);
+	if (m_failureFlag)
 	{
 		glDeleteShader(vertexShaderID);
 		glDeleteShader(fragmentShaderID);
 		return;
 	}
 
-	programID = glCreateProgram();
-	glAttachShader(programID, vertexShaderID);
-	glAttachShader(programID, fragmentShaderID);
-	glLinkProgram(programID);
+	m_programID = glCreateProgram();
+	glAttachShader(m_programID, vertexShaderID);
+	glAttachShader(m_programID, fragmentShaderID);
+	glLinkProgram(m_programID);
 	glDeleteShader(vertexShaderID);
 	glDeleteShader(fragmentShaderID);
 
 	int programSucceeded;
 	char infoLog[512];
-	glGetProgramiv(programID, GL_LINK_STATUS, &programSucceeded);
+	glGetProgramiv(m_programID, GL_LINK_STATUS, &programSucceeded);
 	if (!programSucceeded)
 	{
-		glGetProgramInfoLog(programID, 512, NULL, infoLog);
+		glGetProgramInfoLog(m_programID, 512, NULL, infoLog);
 		std::cout << "Failed to link shader program\n" << infoLog << std::endl;
-		failureFlag = true;
+		m_failureFlag = true;
 	}
-	glValidateProgram(programID);
-	glGetProgramiv(programID, GL_VALIDATE_STATUS, &programSucceeded);
+	glValidateProgram(m_programID);
+	glGetProgramiv(m_programID, GL_VALIDATE_STATUS, &programSucceeded);
 	if (!programSucceeded)
 	{
-		glGetProgramInfoLog(programID, 512, NULL, infoLog);
+		glGetProgramInfoLog(m_programID, 512, NULL, infoLog);
 		std::cout << "Failed to validate shader program\n" << infoLog << std::endl;
-		failureFlag = true;
+		m_failureFlag = true;
 	}
 
-	if (failureFlag) { glDeleteProgram(programID); }
+	if (m_failureFlag) 
+	{ 
+		glDeleteProgram(m_programID); 
+		m_programID = 0;
+	}
 }
 
 void Shader::DeleteProgram()
 {
-	if (programID == 0) { return; }
-	glDeleteProgram(programID);
+	if (m_programID == 0) { return; }
+	glDeleteProgram(m_programID);
 }
 
 int Shader::CreateShader(int shaderType, const std::string& shaderCode)
@@ -92,7 +95,7 @@ int Shader::CreateShader(int shaderType, const std::string& shaderCode)
 	{
 		glGetShaderInfoLog(shaderID, 512, NULL, infoLog);
 		std::cout << "Failed to compile shader of type " << shaderType << "\n" << infoLog << std::endl;
-		failureFlag = true;
+		m_failureFlag = true;
 	}
 
 	return shaderID;
