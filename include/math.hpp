@@ -1,7 +1,7 @@
 #ifndef math_h
 #define math_h
 
-const float pi = 3.141593;
+constexpr float pi = 3.141593;
 
 namespace skl
 {
