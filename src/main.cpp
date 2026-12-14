@@ -61,15 +61,14 @@ int main()
 		return 1;
 	}
 	shader.UseShader();
+	GLint modelUniformID = shader.GetUniformID("model");
+	GLint projectionUniformID = shader.GetUniformID("projection");
 
-	CreateTriangle();
-	glBindVertexArray(vaoID);
+	std::unique_ptr<Mesh> triangleMesh = CreateTriangle();
 
 	float currentRotation = 0.0f;
 	float increment = 0.0005f;
-
-	GLint modelUniformID = shader.GetUniformID("model");
-	GLint projectionUniformID = shader.GetUniformID("projection");
+	
 	while (!glfwWindowShouldClose(mainWindow))
 	{
 		glfwPollEvents();
@@ -87,7 +86,7 @@ int main()
 		glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(bufferWidth) / static_cast<GLfloat>(bufferHeight), 0.1f, 100.0f);
 		glUniformMatrix4fv(projectionUniformID, 1, GL_FALSE, glm::value_ptr(projection));
 
-		glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_INT, 0);
+		triangleMesh->DrawMesh();
 
 		glfwSwapBuffers(mainWindow);
 
@@ -99,9 +98,8 @@ int main()
 	return 0;
 }
 
-void CreateTriangle()
+std::unique_ptr<Mesh> CreateTriangle()
 {
-	// define triangle vertices
 	GLfloat vertices[] = {
 		0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f,
 		1.0f, -1.0f, 0.5f, 0.0f, 1.0f, 0.0f,
@@ -115,34 +113,9 @@ void CreateTriangle()
 		1, 2, 3
 	};
 
+	GLint verticesCount = sizeof(vertices) / sizeof(vertices[0]) / 6;
+	GLint indicesCount = sizeof(indices) / sizeof(indices[0]);
 
-	// Create vertex array object and bind it
-	// This is essentially a configuration object for any subsequent buffer objects. Rather than 
-	//	configuring each buffer object individually, it applies any config to all buffer objects bound while this VAO is bound.
-	glGenVertexArrays(1, &vaoID);
-	glBindVertexArray(vaoID);
-
-	glGenBuffers(1, &eboID);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, eboID);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
-
-	// Create buffer object and bind it to the buffer
-	glGenBuffers(1, &vboID);
-	glBindBuffer(GL_ARRAY_BUFFER, vboID);
-	// Add the vertices array (aka data) to the buffer object
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-	// Specify how to interpret the data in the buffer object into a shader attribute (in this case attribute 0)
-	// This says it will load 3 floats at a time (one vertex) into the attribute
-	glVertexAttribPointer(0, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)0);
-	glVertexAttribPointer(1, 4, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
-	// enable the attribute (attribute 0)
-	glEnableVertexAttribArray(0);
-	glEnableVertexAttribArray(1);
-
-	/*// disconnect the vbo
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	// disconnect the vao
-	glBindVertexArray(0);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0); */
+	std::unique_ptr<Mesh> triangleMesh = std::make_unique<Mesh>(Mesh(vertices, indices, verticesCount, indicesCount));
+	return triangleMesh;
 }

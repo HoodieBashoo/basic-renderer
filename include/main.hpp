@@ -12,11 +12,12 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include "math.hpp"
+#include "mesh.hpp"
 #include "shader.hpp"
 
 #define RELATIVE "../../../"
 
 int main();
-void CreateTriangle();
+std::unique_ptr<Mesh> CreateTriangle();
 
 #endif
