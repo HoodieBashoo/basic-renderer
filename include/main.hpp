@@ -22,6 +22,6 @@
 int main();
 bool CreateShader();
 void CreateTriangle();
-void DrawFrame(float& currentRotation, const float& increment);
+void DrawFrame(float& currentRotation, float increment);
 
 #endif

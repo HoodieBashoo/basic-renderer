@@ -94,7 +94,7 @@ void CreateTriangle()
 	triangleMesh = std::make_unique<Mesh>(Mesh(vertices, indices, verticesCount, indicesCount));
 }
 
-void DrawFrame(float& currentRotation, const float& increment)
+void DrawFrame(float& currentRotation, float increment)
 {
 	glfwPollEvents();
 
