@@ -3,8 +3,6 @@
 const GLint c_width = 800;
 const GLint c_height = 600;
 
-GLuint vaoID, vboID, eboID;
-
 const char* vertexShaderPath = RELATIVE"shaders/primary.vert";
 const char* fragmentShaderPath = RELATIVE"shaders/primary.frag";
 
@@ -18,45 +16,33 @@ int main()
 		return 1;
 	}
 
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-
-	GLFWwindow* mainWindow = glfwCreateWindow(c_width, c_height, "Test Window", NULL, NULL);
-	if (!mainWindow)
+	Window mainWindow("CRAZY TRIANGLE", c_width, c_height);
+	if (!mainWindow.IsValid())
 	{
-		std::cout << "GLFW window creation failed";
 		glfwTerminate();
 		return 1;
 	}
 
 	// GLEW Setup
-	int bufferWidth, bufferHeight;
-	glfwGetFramebufferSize(mainWindow, &bufferWidth, &bufferHeight);
-
-	glfwMakeContextCurrent(mainWindow);
-
 	glewExperimental = GL_TRUE;
 
 	if (glewInit() != GLEW_OK)
 	{
 		std::cout << "GLEW initialization failed";
-		glfwDestroyWindow(mainWindow);
+		mainWindow.CloseWindow();
 		glfwTerminate();
 		return 1;
 	}
 
 	// Visuals
-	glViewport(0, 0, bufferWidth, bufferHeight);
+	glViewport(0, 0, mainWindow.GetBufferWidth(), mainWindow.GetBufferHeight());
 	glEnable(GL_DEPTH_TEST);
-	//glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
 	Shader shader(vertexShaderPath, fragmentShaderPath);
 	if (!shader.IsValid()) 
 	{
 		std::cout << "Shader compilation failed";
-		glfwDestroyWindow(mainWindow);
+		mainWindow.CloseWindow();
 		glfwTerminate();
 		return 1;
 	}
@@ -68,8 +54,7 @@ int main()
 
 	float currentRotation = 0.0f;
 	float increment = 0.0005f;
-	
-	while (!glfwWindowShouldClose(mainWindow))
+	while (!mainWindow.ShouldClose())
 	{
 		glfwPollEvents();
 
@@ -83,17 +68,17 @@ int main()
 		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 1.0f, 0.0f));
 		glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
 
-		glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(bufferWidth) / static_cast<GLfloat>(bufferHeight), 0.1f, 100.0f);
+		glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(mainWindow.GetBufferWidth()) / static_cast<GLfloat>(mainWindow.GetBufferHeight()), 0.1f, 100.0f);
 		glUniformMatrix4fv(projectionUniformID, 1, GL_FALSE, glm::value_ptr(projection));
 
 		triangleMesh->DrawMesh();
 
-		glfwSwapBuffers(mainWindow);
+		mainWindow.SwapBuffers();
 
 		currentRotation += increment * 50;
 	}
 
-	glfwDestroyWindow(mainWindow);
+	mainWindow.CloseWindow();
 	glfwTerminate();
 	return 0;
 }
