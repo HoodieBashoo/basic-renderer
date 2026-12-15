@@ -8,7 +8,7 @@
 #define GLEW_STATIC
 #include <GL/glew.h>
 
-class Shader
+class Shader final
 {
 public:
 	explicit Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath);
@@ -16,7 +16,7 @@ public:
 	Shader(Shader&& other) = delete;
 	Shader& operator=(const Shader& other) = delete;
 	Shader& operator=(Shader&& other) = delete;
-	virtual ~Shader();
+	~Shader();
 public:
 	void UseShader() const;
 	bool IsValid() const;

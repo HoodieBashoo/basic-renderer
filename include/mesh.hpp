@@ -4,7 +4,7 @@
 #define GLEW_STATIC
 #include <GL/glew.h>
 
-class Mesh
+class Mesh final
 {
 public:
 	explicit Mesh(GLfloat* vertices, GLuint* indices, GLint verticesCount, GLint indicesCount);
@@ -12,7 +12,7 @@ public:
 	Mesh(Mesh&& other) noexcept;
 	Mesh& operator=(const Mesh& other) = delete;
 	Mesh& operator=(Mesh&& other) noexcept;
-	virtual ~Mesh();
+	~Mesh();
 public:
 	void DrawMesh();
 	void DeleteMesh();
