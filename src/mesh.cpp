@@ -33,7 +33,6 @@ Mesh::Mesh(Mesh&& other) noexcept :
 	other.m_vaoID = 0;
 	other.m_eboID = 0;
 	other.m_vboID = 0;
-	other.m_indicesCount = 0;
 }
 
 Mesh& Mesh::operator=(Mesh&& other) noexcept
