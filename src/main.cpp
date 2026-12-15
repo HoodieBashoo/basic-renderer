@@ -1,14 +1,18 @@
 #include "main.hpp"
 
+std::unique_ptr<Window> mainWindow;
 const GLint c_width = 800;
 const GLint c_height = 600;
 
+std::unique_ptr<Shader> primaryShader;
 const char* vertexShaderPath = RELATIVE"shaders/primary.vert";
 const char* fragmentShaderPath = RELATIVE"shaders/primary.frag";
+GLint modelUniformID, projectionUniformID;
+
+std::unique_ptr<Mesh> triangleMesh;
 
 int main()
 {
-	// GLFW Setup
 	if (!glfwInit())
 	{
 		std::cout << "GLFW initialization failed";
@@ -16,73 +20,60 @@ int main()
 		return 1;
 	}
 
-	Window mainWindow("CRAZY TRIANGLE", c_width, c_height);
-	if (!mainWindow.IsValid())
+	mainWindow = std::make_unique<Window>(Window("CRAZY TRIANGLE", c_width, c_height));
+	if (!mainWindow->IsValid())
 	{
 		glfwTerminate();
 		return 1;
 	}
 
-	// GLEW Setup
 	glewExperimental = GL_TRUE;
 	if (glewInit() != GLEW_OK)
 	{
 		std::cout << "GLEW initialization failed";
-		mainWindow.CloseWindow();
+		mainWindow->CloseWindow();
 		glfwTerminate();
 		return 1;
 	}
 
 	// Visuals
-	glViewport(0, 0, mainWindow.GetBufferWidth(), mainWindow.GetBufferHeight());
+	glViewport(0, 0, mainWindow->GetBufferWidth(), mainWindow->GetBufferHeight());
 	glEnable(GL_DEPTH_TEST);
 
-	Shader shader(vertexShaderPath, fragmentShaderPath);
-	if (!shader.IsValid()) 
-	{
-		std::cout << "Shader compilation failed";
-		mainWindow.CloseWindow();
-		glfwTerminate();
-		return 1;
+	bool succeeded = CreateShader();
+	if (!succeeded) 
+	{ 
+		mainWindow->CloseWindow();
+		glfwTerminate(); 
+		return 1; 
 	}
-	shader.UseShader();
-	GLint modelUniformID = shader.GetUniformID("model");
-	GLint projectionUniformID = shader.GetUniformID("projection");
-
-	std::unique_ptr<Mesh> triangleMesh = CreateTriangle();
+	CreateTriangle();
 
 	float currentRotation = 0.0f;
 	float increment = 0.0005f;
-	while (!mainWindow.ShouldClose())
+	while (!mainWindow->ShouldClose())
 	{
-		glfwPollEvents();
-
-		glClearColor(52.0f / 255.0f, 69.0f / 255.0f, 76.0f / 255.0f, 1.0f);
-		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
-		glm::mat4 model(1.0f);
-		model = glm::translate(model, glm::vec3(0.0f, 0.0f, -5.0f));
-		//model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
-		//model = glm::rotate(model, skl::DegToRad(currentRotation * 2), glm::vec3(1.0f, 1.0f, 0.0f));
-		model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 1.0f, 0.0f));
-		glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
-
-		glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(mainWindow.GetBufferWidth()) / static_cast<GLfloat>(mainWindow.GetBufferHeight()), 0.1f, 100.0f);
-		glUniformMatrix4fv(projectionUniformID, 1, GL_FALSE, glm::value_ptr(projection));
-
-		triangleMesh->DrawMesh();
-
-		mainWindow.SwapBuffers();
-
-		currentRotation += increment * 50;
+		DrawFrame(currentRotation, increment);
 	}
 
-	mainWindow.CloseWindow();
+	mainWindow->CloseWindow();
 	glfwTerminate();
 	return 0;
 }
 
-std::unique_ptr<Mesh> CreateTriangle()
+bool CreateShader()
+{
+	primaryShader = std::make_unique<Shader>(Shader(vertexShaderPath, fragmentShaderPath));
+	if (!primaryShader->IsValid()) { return false; }
+
+	primaryShader->UseShader();
+	modelUniformID = primaryShader->GetUniformID("model");
+	projectionUniformID = primaryShader->GetUniformID("projection");
+
+	return true;
+}
+
+void CreateTriangle()
 {
 	GLfloat vertices[] = {
 		0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f,
@@ -100,6 +91,29 @@ std::unique_ptr<Mesh> CreateTriangle()
 	GLint verticesCount = sizeof(vertices) / sizeof(vertices[0]) / 6;
 	GLint indicesCount = sizeof(indices) / sizeof(indices[0]);
 
-	std::unique_ptr<Mesh> triangleMesh = std::make_unique<Mesh>(Mesh(vertices, indices, verticesCount, indicesCount));
-	return triangleMesh;
+	triangleMesh = std::make_unique<Mesh>(Mesh(vertices, indices, verticesCount, indicesCount));
+}
+
+void DrawFrame(float& currentRotation, const float& increment)
+{
+	glfwPollEvents();
+
+	glClearColor(52.0f / 255.0f, 69.0f / 255.0f, 76.0f / 255.0f, 1.0f);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+	glm::mat4 model(1.0f);
+	model = glm::translate(model, glm::vec3(0.0f, 0.0f, -5.0f));
+	//model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 0.0f, 1.0f));
+	//model = glm::rotate(model, skl::DegToRad(currentRotation * 2), glm::vec3(1.0f, 1.0f, 0.0f));
+	model = glm::rotate(model, skl::DegToRad(currentRotation), glm::vec3(0.0f, 1.0f, 0.0f));
+	glUniformMatrix4fv(modelUniformID, 1, GL_FALSE, glm::value_ptr(model));
+
+	glm::mat4 projection = glm::perspective(45.0f, static_cast<GLfloat>(mainWindow->GetBufferWidth()) / static_cast<GLfloat>(mainWindow->GetBufferHeight()), 0.1f, 100.0f);
+	glUniformMatrix4fv(projectionUniformID, 1, GL_FALSE, glm::value_ptr(projection));
+
+	triangleMesh->DrawMesh();
+
+	mainWindow->SwapBuffers();
+
+	currentRotation += increment * 50;
 }

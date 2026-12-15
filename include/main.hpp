@@ -1,8 +1,9 @@
 #ifndef main_h
 #define main_h
 
-#include <iostream>
 #include <cmath>
+#include <iostream>
+#include <memory>
 
 #define GLEW_STATIC
 #include <GL/glew.h>
@@ -19,6 +20,8 @@
 #define RELATIVE "../../../"
 
 int main();
-std::unique_ptr<Mesh> CreateTriangle();
+bool CreateShader();
+void CreateTriangle();
+void DrawFrame(float& currentRotation, const float& increment);
 
 #endif
