@@ -39,6 +39,7 @@ Window& Window::operator=(Window&& other) noexcept
 	m_failureFlag = other.m_failureFlag;
 
 	other.m_window = nullptr;
+	return *this;
 }
 
 Window::~Window()
