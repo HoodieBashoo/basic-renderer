@@ -14,6 +14,7 @@
 #include "math.hpp"
 #include "mesh.hpp"
 #include "shader.hpp"
+#include "window.hpp"
 
 #define RELATIVE "../../../"
 
