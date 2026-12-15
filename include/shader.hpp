@@ -13,9 +13,9 @@ class Shader final
 public:
 	explicit Shader(const std::string& vertexShaderPath, const std::string& fragmentShaderPath);
 	Shader(const Shader& other) = delete;
-	Shader(Shader&& other) = delete;
+	Shader(Shader&& other) noexcept;
 	Shader& operator=(const Shader& other) = delete;
-	Shader& operator=(Shader&& other) = delete;
+	Shader& operator=(Shader&& other) noexcept;
 	~Shader();
 public:
 	void UseShader() const;
