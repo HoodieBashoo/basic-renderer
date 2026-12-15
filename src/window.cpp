@@ -10,19 +10,19 @@ Window::Window(const std::string& windowName, int width, int height) :
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
-	m_window = std::make_unique<GLFWwindow>(glfwCreateWindow(width, height, windowName.c_str(), NULL, NULL));
+	m_window = glfwCreateWindow(width, height, windowName.c_str(), NULL, NULL);
 	if (!m_window)
 	{
 		std::cout << "Failed to create window: " << windowName << " | Width: " << width << " Height: " << height << std::endl;
 		m_failureFlag = true;
 	}
-	glfwMakeContextCurrent(m_window.get());
+	glfwMakeContextCurrent(m_window);
 
-	glfwGetFramebufferSize(m_window.get(), &m_bufferWidth, &m_bufferHeight);
+	glfwGetFramebufferSize(m_window, &m_bufferWidth, &m_bufferHeight);
 }
 
 Window::Window(Window&& other) noexcept :
-	m_window(std::move(other.m_window)),
+	m_window(other.m_window),
 	m_bufferWidth(other.m_bufferWidth), m_bufferHeight(other.m_bufferHeight),
 	m_failureFlag(other.m_failureFlag)
 {
@@ -33,7 +33,7 @@ Window& Window::operator=(Window&& other) noexcept
 {
 	CloseWindow();
 
-	m_window = std::move(other.m_window);
+	m_window = other.m_window;
 	m_bufferWidth = other.m_bufferWidth;
 	m_bufferHeight = other.m_bufferHeight;
 	m_failureFlag = other.m_failureFlag;
@@ -53,7 +53,7 @@ bool Window::IsValid()
 
 void Window::SwapBuffers()
 {
-	glfwSwapBuffers(m_window.get());
+	glfwSwapBuffers(m_window);
 }
 
 bool Window::ShouldClose()
@@ -64,7 +64,7 @@ bool Window::ShouldClose()
 void Window::CloseWindow()
 {
 	if (!m_window) { return; }
-	glfwDestroyWindow(m_window.get());
+	glfwDestroyWindow(m_window);
 }
 
 int Window::GetBufferWidth()

@@ -24,7 +24,7 @@ public:
 	int GetBufferWidth();
 	int GetBufferHeight();
 private:
-	std::unique_ptr<GLFWwindow> m_window;
+	GLFWwindow* m_window;
 	int m_bufferWidth, m_bufferHeight;
 	bool m_failureFlag;
 };
