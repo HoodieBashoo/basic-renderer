@@ -31,14 +31,16 @@ Window::Window(Window&& other) noexcept :
 
 Window& Window::operator=(Window&& other) noexcept
 {
-	CloseWindow();
+	if (this == &other) { return *this; }
 
+	CloseWindow();
 	m_window = other.m_window;
 	m_bufferWidth = other.m_bufferWidth;
 	m_bufferHeight = other.m_bufferHeight;
 	m_failureFlag = other.m_failureFlag;
 
 	other.m_window = nullptr;
+
 	return *this;
 }
 
