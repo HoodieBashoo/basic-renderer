@@ -59,7 +59,7 @@ void Window::SwapBuffers()
 
 bool Window::ShouldClose()
 {
-	glfwWindowShouldClose(m_window.get());
+	return glfwWindowShouldClose(m_window);
 }
 
 void Window::CloseWindow()
