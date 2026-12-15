@@ -25,7 +25,6 @@ int main()
 
 	// GLEW Setup
 	glewExperimental = GL_TRUE;
-
 	if (glewInit() != GLEW_OK)
 	{
 		std::cout << "GLEW initialization failed";
