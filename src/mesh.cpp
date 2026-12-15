@@ -60,7 +60,11 @@ Mesh::~Mesh()
 
 void Mesh::DrawMesh()
 {
-	if (m_vaoID == 0) { return; }
+	if (m_vaoID == 0) 
+	{ 
+		std::cout << "Attempted to draw an empty mesh" << std::endl;
+		return; 
+	}
 
 	glBindVertexArray(m_vaoID);
 	glDrawElements(GL_TRIANGLES, m_indicesCount, GL_UNSIGNED_INT, 0);
