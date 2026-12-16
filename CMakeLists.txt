@@ -8,7 +8,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/")
 
 
 project(BasicRenderer)
-add_executable(basic-renderer "src/main.cpp" "src/math.cpp" "src/shader.cpp" "include/mesh.hpp" "src/mesh.cpp" "src/window.cpp")
+add_executable(basic-renderer "src/main.cpp" "src/math.cpp" "src/shader.cpp" "include/mesh.hpp" "src/mesh.cpp" "src/window.cpp" "src/input.cpp")
 target_include_directories(
 	basic-renderer PUBLIC 
 	"${CMAKE_CURRENT_SOURCE_DIR}/include/" 

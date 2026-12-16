@@ -7,6 +7,8 @@
 
 #include <GLFW/glfw3.h>
 
+#include "input.hpp"
+
 class Window final
 {
 public:
@@ -23,8 +25,10 @@ public:
 	void CloseWindow();
 	int GetBufferWidth();
 	int GetBufferHeight();
+	const std::shared_ptr<const Input> GetInputHandler() const;
 private:
 	GLFWwindow* m_window;
+	std::shared_ptr<Input> m_inputHandler;
 	int m_bufferWidth, m_bufferHeight;
 	bool m_failureFlag;
 };

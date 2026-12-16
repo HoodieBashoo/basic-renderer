@@ -2,6 +2,7 @@
 
 Window::Window(const std::string& windowName, int width, int height) :
 	m_window(nullptr),
+	m_inputHandler(nullptr),
 	m_bufferWidth(0), m_bufferHeight(0),
 	m_failureFlag(false)
 {
@@ -17,8 +18,9 @@ Window::Window(const std::string& windowName, int width, int height) :
 		m_failureFlag = true;
 	}
 	glfwMakeContextCurrent(m_window);
-
 	glfwGetFramebufferSize(m_window, &m_bufferWidth, &m_bufferHeight);
+
+	m_inputHandler = std::make_shared<Input>(Input(m_window));
 }
 
 Window::Window(Window&& other) noexcept :
@@ -78,4 +80,9 @@ int Window::GetBufferWidth()
 int Window::GetBufferHeight()
 {
 	return m_bufferHeight;
+}
+
+const std::shared_ptr<const Input> Window::GetInputHandler() const
+{
+	return m_inputHandler;
 }
