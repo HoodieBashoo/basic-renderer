@@ -4,10 +4,9 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <unordered_map>
 
 #include <GLFW/glfw3.h>
-
-#include "input.hpp"
 
 class Window final
 {
@@ -25,12 +24,16 @@ public:
 	void CloseWindow();
 	int GetBufferWidth() const;
 	int GetBufferHeight() const;
-	const std::weak_ptr<const Input> GetInputHandler() const;
+public:
+	static Window* const GetAssociatedWindow(GLFWwindow* glfwWindow);
 private:
 	GLFWwindow* m_window;
-	std::shared_ptr<Input> m_inputHandler;
 	int m_bufferWidth, m_bufferHeight;
 	mutable bool m_failureFlag;
+private:
+	static std::unordered_map<GLFWwindow*, Window*> m_windowAssociations;
+private:
+	friend class Input;
 };
 
 #endif

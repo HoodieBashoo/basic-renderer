@@ -4,6 +4,8 @@ std::unique_ptr<Window> mainWindow;
 const GLint c_width = 800;
 const GLint c_height = 600;
 
+std::unique_ptr<Input> inputHandler;
+
 std::unique_ptr<Shader> primaryShader;
 const char* vertexShaderPath = RELATIVE"shaders/primary.vert";
 const char* fragmentShaderPath = RELATIVE"shaders/primary.frag";
@@ -26,6 +28,8 @@ int main()
 		glfwTerminate();
 		return 1;
 	}
+
+	inputHandler = std::make_unique<Input>(*mainWindow);
 
 	glewExperimental = GL_TRUE;
 	if (glewInit() != GLEW_OK)
