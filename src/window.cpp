@@ -20,7 +20,7 @@ Window::Window(const std::string& windowName, int width, int height) :
 	glfwMakeContextCurrent(m_window);
 	glfwGetFramebufferSize(m_window, &m_bufferWidth, &m_bufferHeight);
 
-	m_inputHandler = std::make_shared<Input>(Input(m_window));
+	m_inputHandler = std::make_shared<Input>(m_window);
 }
 
 Window::Window(Window&& other) noexcept :

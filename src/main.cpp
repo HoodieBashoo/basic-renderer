@@ -20,7 +20,7 @@ int main()
 		return 1;
 	}
 
-	mainWindow = std::make_unique<Window>(Window("CRAZY TRIANGLE", c_width, c_height));
+	mainWindow = std::make_unique<Window>("CRAZY TRIANGLE", c_width, c_height);
 	if (!mainWindow->IsValid())
 	{
 		glfwTerminate();
@@ -63,7 +63,7 @@ int main()
 
 bool CreateShader()
 {
-	primaryShader = std::make_unique<Shader>(Shader(vertexShaderPath, fragmentShaderPath));
+	primaryShader = std::make_unique<Shader>(vertexShaderPath, fragmentShaderPath);
 	if (!primaryShader->IsValid()) { return false; }
 
 	primaryShader->UseShader();
@@ -91,7 +91,7 @@ void CreateTriangle()
 	GLint verticesCount = sizeof(vertices) / sizeof(vertices[0]) / 6;
 	GLint indicesCount = sizeof(indices) / sizeof(indices[0]);
 
-	triangleMesh = std::make_unique<Mesh>(Mesh(vertices, indices, verticesCount, indicesCount));
+	triangleMesh = std::make_unique<Mesh>(vertices, indices, verticesCount, indicesCount);
 }
 
 void DrawFrame(float& currentRotation, float increment)
