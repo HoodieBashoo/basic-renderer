@@ -1,3 +1,6 @@
+#ifndef input_h
+#define input_h
+
 #include <array>
 
 #include <GLFW/glfw3.h>
@@ -17,3 +20,5 @@ private:
 	GLFWwindow* m_window;
 	std::array<int, 1024> m_keyStates;
 };
+
+#endif
