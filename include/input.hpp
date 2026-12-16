@@ -7,10 +7,10 @@ class Input final
 public:
 	explicit Input(GLFWwindow* window);
 	Input(const Input& other) = delete;
-	Input(Input&& other) noexcept;
+	Input(Input&& other) = delete;
 	Input& operator=(const Input& other) = delete;
-	Input& operator=(Input&& other) noexcept;
-	~Input();
+	Input& operator=(Input&& other) = delete;
+	~Input() = default;
 public:
 	int GetKeyState(int key) const;
 private:
