@@ -51,7 +51,7 @@ Window::~Window()
 	CloseWindow();
 }
 
-bool Window::IsValid()
+bool Window::IsValid() const
 {
 	return !m_failureFlag;
 }
@@ -61,7 +61,7 @@ void Window::SwapBuffers()
 	glfwSwapBuffers(m_window);
 }
 
-bool Window::ShouldClose()
+bool Window::ShouldClose() const
 {
 	return glfwWindowShouldClose(m_window);
 }
@@ -72,12 +72,12 @@ void Window::CloseWindow()
 	glfwDestroyWindow(m_window);
 }
 
-int Window::GetBufferWidth()
+int Window::GetBufferWidth() const
 {
 	return m_bufferWidth;
 }
 
-int Window::GetBufferHeight()
+int Window::GetBufferHeight() const
 {
 	return m_bufferHeight;
 }

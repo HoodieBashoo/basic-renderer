@@ -94,7 +94,7 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 	}
 }
 
-GLuint Shader::CreateShader(int glShaderType, const std::string& shaderCode)
+GLuint Shader::CreateShader(int glShaderType, const std::string& shaderCode) const
 {
 	GLuint shaderID = glCreateShader(glShaderType);
 
@@ -115,7 +115,7 @@ GLuint Shader::CreateShader(int glShaderType, const std::string& shaderCode)
 	return shaderID;
 }
 
-std::string Shader::FileToString(const std::string& filePath)
+std::string Shader::FileToString(const std::string& filePath) const
 {
 	std::ifstream ifs(filePath);
 	if (!ifs) 

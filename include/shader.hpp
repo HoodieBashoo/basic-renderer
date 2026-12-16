@@ -23,11 +23,11 @@ public:
 	GLint GetUniformID(const std::string& name);
 private:
 	void CreateProgram(const std::string& vertexShaderCode, const std::string& fragmentShaderCode);
-	GLuint CreateShader(int glShaderType, const std::string& shaderCode);
-	std::string FileToString(const std::string& filePath);
+	GLuint CreateShader(int glShaderType, const std::string& shaderCode) const;
+	std::string FileToString(const std::string& filePath) const;
 private:
 	GLuint m_programID;
-	bool m_failureFlag;
+	mutable bool m_failureFlag;
 };
 
 #endif

@@ -58,7 +58,7 @@ Mesh::~Mesh()
 	DeleteMesh();
 }
 
-void Mesh::DrawMesh()
+void Mesh::DrawMesh() const
 {
 	if (m_vaoID == 0) 
 	{ 

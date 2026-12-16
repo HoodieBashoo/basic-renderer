@@ -16,7 +16,7 @@ public:
 	Mesh& operator=(Mesh&& other) noexcept;
 	~Mesh();
 public:
-	void DrawMesh();
+	void DrawMesh() const;
 	void DeleteMesh();
 private:
 	GLuint m_vaoID, m_eboID, m_vboID;

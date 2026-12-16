@@ -19,18 +19,18 @@ public:
 	Window& operator=(Window&& other) noexcept;
 	~Window();
 public:
-	bool IsValid();
+	bool IsValid() const;
 	void SwapBuffers();
-	bool ShouldClose();
+	bool ShouldClose() const;
 	void CloseWindow();
-	int GetBufferWidth();
-	int GetBufferHeight();
+	int GetBufferWidth() const;
+	int GetBufferHeight() const;
 	const std::shared_ptr<const Input> GetInputHandler() const;
 private:
 	GLFWwindow* m_window;
 	std::shared_ptr<Input> m_inputHandler;
 	int m_bufferWidth, m_bufferHeight;
-	bool m_failureFlag;
+	mutable bool m_failureFlag;
 };
 
 #endif
