@@ -7,10 +7,10 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/")
 
 
-project(GraphicsCourse)
-add_executable(graphics-course "src/main.cpp" "src/math.cpp" "src/shader.cpp" "include/mesh.hpp" "src/mesh.cpp" "src/window.cpp")
+project(BasicRenderer)
+add_executable(basic-renderer "src/main.cpp" "src/math.cpp" "src/shader.cpp" "include/mesh.hpp" "src/mesh.cpp" "src/window.cpp")
 target_include_directories(
-	graphics-course PUBLIC 
+	basic-renderer PUBLIC 
 	"${CMAKE_CURRENT_SOURCE_DIR}/include/" 
 	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLEW/include/" 
 	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLM/" 
@@ -21,7 +21,7 @@ add_subdirectory(
 	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLFW/" 
 )
 target_link_libraries(
-	graphics-course PRIVATE 
+	basic-renderer PRIVATE 
 	OpenGL::GL 
 	"${CMAKE_CURRENT_SOURCE_DIR}/external/GLEW/glew32s.lib" 
 	glfw 
