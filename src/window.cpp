@@ -82,7 +82,7 @@ int Window::GetBufferHeight() const
 	return m_bufferHeight;
 }
 
-const std::shared_ptr<const Input> Window::GetInputHandler() const
+const std::weak_ptr<const Input> Window::GetInputHandler() const
 {
 	return m_inputHandler;
 }

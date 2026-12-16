@@ -25,7 +25,7 @@ public:
 	void CloseWindow();
 	int GetBufferWidth() const;
 	int GetBufferHeight() const;
-	const std::shared_ptr<const Input> GetInputHandler() const;
+	const std::weak_ptr<const Input> GetInputHandler() const;
 private:
 	GLFWwindow* m_window;
 	std::shared_ptr<Input> m_inputHandler;
