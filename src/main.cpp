@@ -41,7 +41,7 @@ int main()
 	glEnable(GL_DEPTH_TEST);
 
 	bool succeeded = CreateShader();
-	if (!succeeded) 
+	if (!succeeded)
 	{ 
 		mainWindow->CloseWindow();
 		glfwTerminate(); 
