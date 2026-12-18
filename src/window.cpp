@@ -1,5 +1,7 @@
 #include "window.hpp"
 
+std::unordered_map<GLFWwindow*, Window*> Window::m_windowAssociations;
+
 Window::Window(const std::string& windowName, int width, int height) :
 	m_window(nullptr),
 	m_bufferWidth(0), m_bufferHeight(0),
