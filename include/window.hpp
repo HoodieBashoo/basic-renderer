@@ -15,7 +15,7 @@ public:
 	Window(const Window& other) = delete;
 	Window(Window&& other) noexcept;
 	Window& operator=(const Window& other) = delete;
-	Window& operator=(Window&& other) noexcept;
+	Window& operator=(Window&& other) = delete;
 	~Window();
 public:
 	bool IsValid() const;

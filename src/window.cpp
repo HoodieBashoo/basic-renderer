@@ -33,22 +33,6 @@ Window::Window(Window&& other) noexcept :
 	other.m_window = nullptr;
 }
 
-Window& Window::operator=(Window&& other) noexcept
-{
-	if (this == &other) { return *this; }
-
-	CloseWindow();
-	m_window = other.m_window;
-	m_windowAssociations[m_window] = this;
-	m_bufferWidth = other.m_bufferWidth;
-	m_bufferHeight = other.m_bufferHeight;
-	m_failureFlag = other.m_failureFlag;
-
-	other.m_window = nullptr;
-
-	return *this;
-}
-
 Window::~Window()
 {
 	CloseWindow();
