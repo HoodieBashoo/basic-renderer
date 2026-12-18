@@ -7,6 +7,11 @@
 
 #include "window.hpp"
 
+struct Vector2
+{
+	double x, y;
+};
+
 class Input final
 {
 public:
@@ -21,8 +26,10 @@ public:
 	int GetKeyState(int key) const;
 private:
 	static void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods);
+	static void CursorCallback(GLFWwindow* window, double xPosition, double yPosition);
 private:
-	std::array<int, 1024> m_keyStates;
+	static std::array<bool, 1024> m_keyStates;
+	static Vector2 m_cursorDelta;
 };
 
 #endif
