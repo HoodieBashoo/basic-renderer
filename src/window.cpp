@@ -22,8 +22,6 @@ Window::Window(const std::string& windowName, int width, int height) :
 	m_windowAssociations[m_window] = this;
 	glfwMakeContextCurrent(m_window);
 	glfwGetFramebufferSize(m_window, &m_bufferWidth, &m_bufferHeight);
-
-	glfwSetWindowUserPointer(m_window, this);
 }
 
 Window::Window(Window&& other) noexcept :
