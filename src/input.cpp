@@ -1,10 +1,7 @@
 #include "input.hpp"
 
-Input::Input(const Window& window) :
-	m_keyStates()
+void Input::RegisterWindow(const Window& window)
 {
-	// TODO: See if it would be possible to have a RegisterWindow functions to 
-	//       make multiple windows use the KeyCallback function
 	GLFWwindow* glfwWindow = window.m_window;
 	glfwSetInputMode(glfwWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 	if (glfwRawMouseMotionSupported())
@@ -15,12 +12,12 @@ Input::Input(const Window& window) :
 	glfwSetKeyCallback(glfwWindow, KeyCallback);
 }
 
-void Input::KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods)
-{
-	glfwSetWindowShouldClose(window, GL_TRUE);
-}
-
 int Input::GetKeyState(int key) const
 {
 	return m_keyStates.at(key);
+}
+
+void Input::KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods)
+{
+	glfwSetWindowShouldClose(window, GL_TRUE);
 }

@@ -29,7 +29,8 @@ int main()
 		return 1;
 	}
 
-	inputHandler = std::make_unique<Input>(*mainWindow);
+	inputHandler = std::make_unique<Input>();
+	inputHandler->RegisterWindow(*mainWindow);
 
 	glewExperimental = GL_TRUE;
 	if (glewInit() != GLEW_OK)
