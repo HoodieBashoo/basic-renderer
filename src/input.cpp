@@ -16,9 +16,15 @@ void Input::RegisterWindow(const Window& window)
 	glfwSetCursorPosCallback(glfwWindow, CursorCallback);
 }
 
-int Input::GetKeyState(int key) const
+int Input::IsKeyPressed(int key) const
 {
+	if (key >= m_keyStates.size()) { return -1; }
 	return m_keyStates.at(key);
+}
+
+Vector2 Input::GetCursorDelta() const
+{
+	return m_cursorDelta;
 }
 
 void Input::KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods)

@@ -23,7 +23,8 @@ public:
 	~Input() = default;
 public:
 	void RegisterWindow(const Window& window);
-	int GetKeyState(int key) const;
+	int IsKeyPressed(int key) const;
+	Vector2 GetCursorDelta() const;
 private:
 	static void KeyCallback(GLFWwindow* window, int key, int scanCode, int action, int mods);
 	static void CursorCallback(GLFWwindow* window, double xPosition, double yPosition);
