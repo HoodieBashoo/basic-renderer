@@ -58,12 +58,17 @@ bool Window::ShouldClose() const
 void Window::CloseWindow()
 {
 	if (!m_window) { return; }
+	if (!ShouldClose())
+	{
+		std::cout << "[WARNING] Closing a window without setting its close flag" << std::endl;
+	}
 
 	if (m_windowAssociations.contains(m_window))
 	{
 		m_windowAssociations.erase(m_window);
 	}
 	glfwDestroyWindow(m_window);
+	m_window = nullptr;
 }
 
 int Window::GetBufferWidth() const
