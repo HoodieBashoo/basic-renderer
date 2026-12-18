@@ -19,8 +19,7 @@ void Input::KeyCallback(GLFWwindow* window, int key, int scanCode, int action, i
 {
 	// TODO: See if GetWindowUserPointer locks this in to just the window you Set as it. If so,
 	//       set up a system for switching the "Current window" for inputs, and other stuff I suppose
-	Window* const realWindow = Window::GetAssociatedWindow(static_cast<GLFWwindow*>(glfwGetWindowUserPointer(window)));
-	realWindow->CloseWindow();
+	glfwSetWindowShouldClose(window, GL_TRUE);
 }
 
 int Input::GetKeyState(int key) const
