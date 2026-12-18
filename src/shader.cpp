@@ -75,7 +75,7 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 	if (!programSucceeded)
 	{
 		glGetProgramInfoLog(m_programID, 512, NULL, infoLog);
-		std::cout << "Failed to link shader program\n" << infoLog << std::endl;
+		std::cout << "[ERROR] Failed to link shader program\n" << infoLog << std::endl;
 		m_failureFlag = true;
 	}
 	glValidateProgram(m_programID);
@@ -83,7 +83,7 @@ void Shader::CreateProgram(const std::string& vertexShaderCode, const std::strin
 	if (!programSucceeded)
 	{
 		glGetProgramInfoLog(m_programID, 512, NULL, infoLog);
-		std::cout << "Failed to validate shader program\n" << infoLog << std::endl;
+		std::cout << "[ERROR] Failed to validate shader program\n" << infoLog << std::endl;
 		m_failureFlag = true;
 	}
 
@@ -108,7 +108,7 @@ GLuint Shader::CreateShader(int glShaderType, const std::string& shaderCode) con
 	if (!compileSucceeded)
 	{
 		glGetShaderInfoLog(shaderID, 512, NULL, infoLog);
-		std::cout << "Failed to compile shader of type " << glShaderType << "\n" << infoLog << std::endl;
+		std::cout << "[ERROR] Failed to compile shader of type " << glShaderType << "\n" << infoLog << std::endl;
 		m_failureFlag = true;
 	}
 
@@ -120,7 +120,7 @@ std::string Shader::FileToString(const std::string& filePath) const
 	std::ifstream ifs(filePath);
 	if (!ifs) 
 	{
-		std::cout << "Failed to find shader file at path: " << filePath << std::endl;
+		std::cout << "[ERROR] Failed to find shader file at path: " << filePath << std::endl;
 		m_failureFlag = true;
 		return "";
 	}

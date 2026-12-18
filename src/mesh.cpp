@@ -62,7 +62,7 @@ void Mesh::DrawMesh() const
 {
 	if (m_vaoID == 0) 
 	{ 
-		std::cout << "Attempted to draw an empty mesh" << std::endl;
+		std::cout << "[WARNING] Attempted to draw an empty mesh" << std::endl;
 		return; 
 	}
 

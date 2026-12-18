@@ -15,7 +15,7 @@ Window::Window(const std::string& windowName, int width, int height) :
 	m_window = glfwCreateWindow(width, height, windowName.c_str(), NULL, NULL);
 	if (!m_window)
 	{
-		std::cout << "Failed to create window: " << windowName << " | Width: " << width << " Height: " << height << std::endl;
+		std::cout << "[ERROR] Failed to create window: " << windowName << " | Width: " << width << " Height: " << height << std::endl;
 		m_failureFlag = true;
 		return;
 	}

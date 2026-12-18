@@ -17,7 +17,7 @@ int main()
 {
 	if (!glfwInit())
 	{
-		std::cout << "GLFW initialization failed";
+		std::cout << "[ERROR] GLFW initialization failed";
 		glfwTerminate();
 		return 1;
 	}
@@ -34,7 +34,7 @@ int main()
 	glewExperimental = GL_TRUE;
 	if (glewInit() != GLEW_OK)
 	{
-		std::cout << "GLEW initialization failed";
+		std::cout << "[ERROR] GLEW initialization failed";
 		mainWindow->CloseWindow();
 		glfwTerminate();
 		return 1;
