@@ -15,7 +15,7 @@ public:
 	Shader(const Shader& other) = delete;
 	Shader(Shader&& other) noexcept;
 	Shader& operator=(const Shader& other) = delete;
-	Shader& operator=(Shader&& other) noexcept;
+	Shader& operator=(Shader&& other) = delete;
 	~Shader();
 public:
 	void UseShader() const;

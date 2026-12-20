@@ -18,18 +18,6 @@ Shader::Shader(Shader&& other) noexcept :
 	other.m_programID = 0;
 }
 
-Shader& Shader::operator=(Shader&& other) noexcept
-{
-	if (this == &other) { return *this; }
-
-	m_programID = other.m_programID;
-	m_failureFlag = other.m_failureFlag;
-
-	other.m_programID = 0;
-
-	return *this;
-}
-
 Shader::~Shader()
 {
 	if (m_programID == 0) { return; }

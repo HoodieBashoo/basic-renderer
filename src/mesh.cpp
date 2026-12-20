@@ -35,24 +35,6 @@ Mesh::Mesh(Mesh&& other) noexcept :
 	other.m_vboID = 0;
 }
 
-Mesh& Mesh::operator=(Mesh&& other) noexcept
-{
-	if (this == &other) { return *this; }
-
-	DeleteMesh();
-	m_vaoID = other.m_vaoID;
-	m_eboID = other.m_eboID;
-	m_vboID = other.m_vboID;
-	m_indicesCount = other.m_indicesCount;
-
-	other.m_vaoID = 0;
-	other.m_eboID = 0;
-	other.m_vboID = 0;
-	other.m_indicesCount = 0;
-
-	return *this;
-}
-
 Mesh::~Mesh()
 {
 	DeleteMesh();

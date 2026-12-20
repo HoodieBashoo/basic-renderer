@@ -13,7 +13,7 @@ public:
 	Mesh(const Mesh& other) = delete;
 	Mesh(Mesh&& other) noexcept;
 	Mesh& operator=(const Mesh& other) = delete;
-	Mesh& operator=(Mesh&& other) noexcept;
+	Mesh& operator=(Mesh&& other) = delete;
 	~Mesh();
 public:
 	void DrawMesh() const;
