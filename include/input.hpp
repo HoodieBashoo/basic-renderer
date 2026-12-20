@@ -12,6 +12,7 @@ struct Vector2
 	double x, y;
 };
 
+// TODO: Consider if this should really be a class. Soooo much static, even the non-static functions could be static...
 class Input final
 {
 public:
